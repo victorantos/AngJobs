@@ -21,6 +21,12 @@
 //   --dry-run       report what would be written, write nothing
 //   --thread=<id>   skip the search, use this HN story id
 //
+// Rejecting a post is a two-step job, because "already imported" is read from
+// the files on disk: delete its file AND add its HN id to scripts/hn-skip.json
+// (`"<id>": "<month> <author>: <reason>"`). Otherwise the next re-run brings
+// it straight back. Job-seeker cards in HN's "Who wants to be hired?" format
+// are recognised and skipped without a list entry.
+//
 // Dependency-free on purpose: node:fs, node:path and global fetch only.
 
 import fs from 'node:fs';
@@ -29,6 +35,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const JOBS = path.join(ROOT, 'content', 'jobs');
+const SKIP_FILE = path.join(ROOT, 'scripts', 'hn-skip.json');
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
   'August', 'September', 'October', 'November', 'December'];
@@ -128,6 +135,31 @@ function toJob(comment, section, date) {
   return { slug, content: `${frontmatter}${body}\n[[form:apply]]\n` };
 }
 
+/**
+ * A candidate's card posted in the hiring thread by mistake: it opens with
+ * "SEEKING WORK", or with the "Location: … Willing to relocate: …" template
+ * from "Who wants to be hired?". Anchored to the start of the post so a job
+ * that merely mentions relocation is never caught.
+ */
+function isSeeker(html) {
+  const text = flatten(html);
+  return /^seeking work\b/i.test(text)
+    || (/^location:/i.test(text) && /willing to relocate:/i.test(text));
+}
+
+/** HN ids reviewed and rejected by hand: never import them again. */
+function skippedIds() {
+  if (!fs.existsSync(SKIP_FILE)) return new Set();
+  try {
+    return new Set(Object.keys(JSON.parse(fs.readFileSync(SKIP_FILE, 'utf8'))));
+  } catch (err) {
+    throw new Error(
+      `scripts/hn-skip.json — not valid JSON (${err.message}).\n` +
+      `  Fix: it must be one object of "<hn id>": "<reason>" pairs.`,
+    );
+  }
+}
+
 /** HN ids already on disk, so a re-run only ever adds. */
 function importedIds() {
   const ids = new Map();
@@ -192,12 +224,15 @@ async function main() {
   console.log(`  ${comments.length} live top-level posts`);
 
   const existing = importedIds();
+  const rejectedIds = skippedIds();
   const onDisk = new Set(fs.readdirSync(JOBS));
   let added = 0;
   let skipped = 0;
+  let rejected = 0;
 
   for (const comment of comments) {
     if (existing.has(String(comment.id))) { skipped += 1; continue; }
+    if (rejectedIds.has(String(comment.id)) || isSeeker(comment.text)) { rejected += 1; continue; }
 
     const job = toJob(comment, section, date);
     // Never take a filename that is already a live URL.
@@ -209,7 +244,8 @@ async function main() {
     added += 1;
   }
 
-  console.log(`  ${skipped} already imported, ${added} new${dryRun ? ' (dry run — nothing written)' : ''}`);
+  console.log(`  ${skipped} already imported, ${rejected} rejected (seekers / hn-skip.json), ` +
+    `${added} new${dryRun ? ' (dry run — nothing written)' : ''}`);
 }
 
 main().catch((err) => {

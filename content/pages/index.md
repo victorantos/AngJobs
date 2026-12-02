@@ -9,7 +9,7 @@ description: Tech jobs from Hacker News 'Who is hiring?' threads — verified op
   <h1>Tech Jobs from Hacker News</h1>
   <p>Verified opportunities from the monthly "Who is hiring?" threads — posted by founders and hiring managers directly. No middlemen.</p>
   <p class="home-hero-actions">
-    <a class="home-hero-button" href="/jobs/tag/november-2026/">November 2026 jobs</a>
+    <a class="home-hero-button" href="/jobs/tag/december-2026/">December 2026 jobs</a>
     <a class="home-hero-button home-hero-button--secondary" href="/jobs/">Browse all jobs</a>
   </p>
 </header>
@@ -20,6 +20,11 @@ description: Tech jobs from Hacker News 'Who is hiring?' threads — verified op
     <a class="home-jobs-all" href="/jobs/">All jobs →</a>
   </div>
   <div class="home-jobs-grid">
+    <a href="/jobs/tag/december-2026/" class="home-jobs-card">
+      <span class="home-jobs-month">December 2026</span>
+      <span class="home-jobs-count">85+</span>
+      <span class="home-jobs-label">jobs available</span>
+    </a>
     <a href="/jobs/tag/november-2026/" class="home-jobs-card">
       <span class="home-jobs-month">November 2026</span>
       <span class="home-jobs-count">238+</span>
@@ -30,11 +35,6 @@ description: Tech jobs from Hacker News 'Who is hiring?' threads — verified op
       <span class="home-jobs-count">222+</span>
       <span class="home-jobs-label">jobs available</span>
     </a>
-    <a href="/jobs/tag/september-2026/" class="home-jobs-card">
-      <span class="home-jobs-month">September 2026</span>
-      <span class="home-jobs-count">266+</span>
-      <span class="home-jobs-label">jobs available</span>
-    </a>
   </div>
-  <p class="home-companies"><strong>Companies hiring:</strong> Apple, DuckDuckGo, Temporal, Sesame, Sphinx Defense, MixRank, and more.</p>
+  <p class="home-companies"><strong>Companies hiring:</strong> DuckDuckGo, Grafana Labs, PostHog, Qualcomm, Hightouch, Sphinx Defense, and more.</p>
 </div>
