@@ -1,0 +1,40 @@
+{
+  "name": "outreach",
+  "title": "Outreach",
+  "version": "2.0.0",
+  "description": "The admin's Outreach screen: contacts (with CSV or JSON import), campaigns, template previews and test emails, bounces, complaints and the do-not-contact list, all kept and sent by your own backend. Admin only: nothing of it reaches a visitor's page.",
+  "admin": {
+    "js": "admin.js",
+    "css": "admin.css",
+    "files": [
+      "lib/core.js",
+      "lib/ui.js",
+      "lib/overview.js",
+      "lib/contacts.js",
+      "lib/campaigns.js",
+      "lib/templates.js",
+      "lib/suppressions.js"
+    ],
+    "screens": [
+      {
+        "id": "outreach",
+        "label": "Outreach"
+      }
+    ]
+  },
+  "options": {
+    "service": "backend",
+    "storagePrefix": "",
+    "outletLabel": "Outlet",
+    "defaultTags": "",
+    "defaultExcludeTags": "",
+    "defaultDailyLimit": 40,
+    "testPlaceholder": "",
+    "templatesHint": "",
+    "csvColumns": {},
+    "features": {},
+    "importBatch": 1000,
+    "paths": {}
+  },
+  "note": "Needs a backend that speaks the outreach contract (the routes in this plugin's README.md) at services.backend. plain-cms/backend has none; without one the screen says so. Nothing is sent until you start a campaign."
+}

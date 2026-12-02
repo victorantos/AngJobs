@@ -100,11 +100,18 @@
   "adminScreens": [
     {
       "plugin": "stamp",
-      "module": "/plugins/stamp/admin.js?v=a47195c0",
+      "module": "/plugins/stamp/admin.js?v=12f3559b",
+      "css": "/plugins/stamp/admin.css?v=12f3559b",
       "id": "stamp",
       "label": "Stamp"
     }
   ],
+  "pluginOptions": {
+    "stamp": {
+      "note": "from-config",
+      "unchanged": "keep"
+    }
+  },
   "navigation": [
     {
       "label": "Home",

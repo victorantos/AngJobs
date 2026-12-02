@@ -1,9 +1,9 @@
 {
   "name": "stamp",
   "version": "1.0.0",
-  "description": "Fixture plugin exercising every hook + client asset injection + an admin screen.",
+  "description": "Fixture plugin exercising every hook + client asset injection + an admin screen with its stylesheet and a sibling module.",
   "hooks": ["init", "transformContent", "renderPage", "afterBuild"],
   "client": { "js": "client.js", "css": "client.css" },
-  "admin": { "js": "admin.js", "screens": [{ "id": "stamp", "label": "Stamp" }] },
+  "admin": { "js": "admin.js", "css": "admin.css", "files": ["admin-label.js"], "screens": [{ "id": "stamp", "label": "Stamp" }] },
   "options": { "note": "default-note", "unchanged": "keep" }
 }

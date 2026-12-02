@@ -131,7 +131,6 @@ $tf/
 .DS_Store
 .JustCode
 .builds
-.claude/
 .claude/settings.local.json
 .fake/
 .idea/

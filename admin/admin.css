@@ -281,3 +281,11 @@ dialog.plugin-config { width: min(28rem, 92vw); }
 body.demo-mode { padding-top: 2.1rem; }
 .signin .demo-offer { margin: 0.5rem 0 1.25rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border); }
 .signin .demo-offer p { margin: 0; font-size: 0.85rem; }
+
+/* site.backendSession (js/session.js): the site-account way in on the sign-in
+   screen, and the sidebar's line about whichever sign-in is missing. */
+.signin a.button.primary { display: block; text-align: center; margin: 0.75rem 0; padding: 0.6rem; }
+.data-view .demo-offer { margin-bottom: 1rem; }
+.data-view .demo-offer p { margin: 0 0 0.5rem; }
+.session-note { margin: 0; padding: 0 0.7rem; color: var(--muted); display: flex; flex-direction: column; gap: 0.35rem; align-items: flex-start; }
+.sidebar .session-note a { padding: 0; color: var(--accent); text-decoration: underline; }

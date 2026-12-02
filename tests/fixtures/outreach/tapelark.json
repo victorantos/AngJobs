@@ -1,0 +1,722 @@
+{
+  "base": "https://api.tapelark.test",
+  "title": "Tapelark",
+  "unauthorized": {
+    "status": 401,
+    "body": null
+  },
+  "notFound": {
+    "status": 404,
+    "body": null
+  },
+  "summary": {
+    "settings": {
+      "transport": "ses",
+      "from": "Tapelark <hello@tapelark.test>",
+      "replyTo": "press@tapelark.test",
+      "region": "eu-central-1",
+      "configurationSet": "tapelark-outreach",
+      "dailyLimit": 10000,
+      "intervalSeconds": 3,
+      "hours": "9:00–17:00, Monday to Friday, the contact's time",
+      "blockers": [],
+      "warnings": [
+        "Ses:TopicArns is empty: POST /ses/events hears no topic, so bounces and complaints are not recorded."
+      ],
+      "pauseBounceRate": 0.11,
+      "pauseAfterComplaints": 1
+    },
+    "ses": {
+      "productionAccess": true,
+      "sendingEnabled": true,
+      "enforcementStatus": "HEALTHY",
+      "max24HourSend": 50000,
+      "sentLast24Hours": 312,
+      "maxSendRate": 14
+    },
+    "sesError": null,
+    "deliverability": {
+      "outreach": [
+        {
+          "date": "2026-11-27",
+          "sent": 40,
+          "bounced": 1,
+          "complained": 0
+        },
+        {
+          "date": "2026-11-30",
+          "sent": 12,
+          "bounced": 0,
+          "complained": 0
+        }
+      ],
+      "account": [
+        {
+          "date": "2026-11-27",
+          "sent": 410,
+          "bounces": 6,
+          "complaints": 0,
+          "rejects": 0
+        },
+        {
+          "date": "2026-11-30",
+          "sent": 290,
+          "bounces": 2,
+          "complaints": 1,
+          "rejects": 0
+        }
+      ],
+      "accountError": null
+    },
+    "contacts": {
+      "total": 520,
+      "byStatus": {
+        "new": 301,
+        "hold": 14,
+        "contacted": 180,
+        "replied": 9,
+        "bounced": 6,
+        "complained": 1,
+        "unsubscribed": 9
+      },
+      "bySegment": [
+        {
+          "key": "press",
+          "total": 300,
+          "fresh": 180
+        },
+        {
+          "key": "radio",
+          "total": 200,
+          "fresh": 115
+        },
+        {
+          "key": "—",
+          "total": 20,
+          "fresh": 6
+        }
+      ],
+      "byTemplate": [
+        {
+          "key": "press",
+          "total": 300,
+          "fresh": 180
+        },
+        {
+          "key": "club",
+          "total": 200,
+          "fresh": 115
+        },
+        {
+          "key": "—",
+          "total": 20,
+          "fresh": 6
+        }
+      ]
+    },
+    "suppressions": 31,
+    "sentToday": 12,
+    "last30": {
+      "sent": 229,
+      "delivered": 219,
+      "bounced": 6,
+      "complained": 1,
+      "failed": 1,
+      "unsubscribed": 4,
+      "softBounces": 2
+    },
+    "campaigns": [
+      {
+        "id": 7,
+        "name": "Wave 3: stations",
+        "template": null,
+        "status": "draft",
+        "dailyLimit": 40,
+        "pausedReason": null,
+        "createdAt": "2026-11-20T09:00:00.0000000Z",
+        "startedAt": null,
+        "finishedAt": null,
+        "total": 120,
+        "queued": 120,
+        "sent": 0,
+        "delivered": 0,
+        "bounced": 0,
+        "complained": 0,
+        "failed": 0,
+        "skipped": 0,
+        "sentToday": 0
+      },
+      {
+        "id": 6,
+        "name": "Wave 2: press",
+        "template": null,
+        "status": "sending",
+        "dailyLimit": 40,
+        "pausedReason": null,
+        "createdAt": "2026-11-20T09:00:00.0000000Z",
+        "startedAt": "2026-11-27T08:00:03.0000000Z",
+        "finishedAt": null,
+        "total": 180,
+        "queued": 61,
+        "sent": 117,
+        "delivered": 112,
+        "bounced": 3,
+        "complained": 0,
+        "failed": 1,
+        "skipped": 1,
+        "sentToday": 12
+      },
+      {
+        "id": 5,
+        "name": "Follow-up: developers",
+        "template": "follow-up",
+        "status": "paused",
+        "dailyLimit": 40,
+        "pausedReason": "1 complaint (the limit is 1).",
+        "createdAt": "2026-11-20T09:00:00.0000000Z",
+        "startedAt": "2026-11-18T08:00:00.0000000Z",
+        "finishedAt": null,
+        "total": 60,
+        "queued": 22,
+        "sent": 38,
+        "delivered": 36,
+        "bounced": 1,
+        "complained": 1,
+        "failed": 0,
+        "skipped": 0,
+        "sentToday": 0
+      },
+      {
+        "id": 4,
+        "name": "Wave 1: radio apps",
+        "template": null,
+        "status": "done",
+        "dailyLimit": 40,
+        "pausedReason": null,
+        "createdAt": "2026-11-20T09:00:00.0000000Z",
+        "startedAt": "2026-11-03T08:00:00.0000000Z",
+        "finishedAt": "2026-11-07T15:12:40.0000000Z",
+        "total": 75,
+        "queued": 0,
+        "sent": 74,
+        "delivered": 71,
+        "bounced": 2,
+        "complained": 0,
+        "failed": 0,
+        "skipped": 1,
+        "sentToday": 0
+      },
+      {
+        "id": 3,
+        "name": "Test wave",
+        "template": null,
+        "status": "cancelled",
+        "dailyLimit": 40,
+        "pausedReason": null,
+        "createdAt": "2026-11-20T09:00:00.0000000Z",
+        "startedAt": null,
+        "finishedAt": "2026-11-01T10:00:00.0000000Z",
+        "total": 4,
+        "queued": 0,
+        "sent": 0,
+        "delivered": 0,
+        "bounced": 0,
+        "complained": 0,
+        "failed": 0,
+        "skipped": 4,
+        "sentToday": 0
+      }
+    ]
+  },
+  "events": {
+    "items": [
+      {
+        "type": "Bounce",
+        "subType": "Permanent/General",
+        "email": "old@gone.example",
+        "diagnostic": "smtp; 550 5.1.1 user unknown",
+        "at": "2026-11-27T09:15:10.0000000Z",
+        "contactId": 44,
+        "name": null,
+        "outlet": "Gone FM",
+        "campaignId": 6
+      },
+      {
+        "type": "DeliveryDelay",
+        "subType": "MailboxFull",
+        "email": "kim@late.example",
+        "diagnostic": null,
+        "at": "2026-11-27T09:20:00.0000000Z",
+        "contactId": null,
+        "name": null,
+        "outlet": null,
+        "campaignId": null
+      }
+    ]
+  },
+  "contacts": {
+    "total": 4,
+    "items": [
+      {
+        "id": 41,
+        "email": "jo@radiowave.example",
+        "name": "Jo Marsh",
+        "firstName": "Jo",
+        "outlet": "Radiowave Weekly",
+        "segment": "press",
+        "template": "press",
+        "priority": "A",
+        "language": "en",
+        "country": "GB",
+        "genre": null,
+        "website": null,
+        "source": null,
+        "sourceUrl": null,
+        "note": "Covers streaming hardware.",
+        "tags": [
+          "wave-3",
+          "uk"
+        ],
+        "status": "new",
+        "holdReason": null,
+        "lastEpisodeAt": null,
+        "lastContactedAt": null,
+        "createdAt": "2026-11-20T09:00:00.0000000Z",
+        "preview": null
+      },
+      {
+        "id": 42,
+        "email": "redaktion@funkhaus.example",
+        "name": "Funkhaus Redaktion",
+        "firstName": null,
+        "outlet": "Funkhaus",
+        "segment": "radio",
+        "template": "club",
+        "priority": "B",
+        "language": "de",
+        "country": "DE",
+        "genre": null,
+        "website": null,
+        "source": null,
+        "sourceUrl": null,
+        "note": null,
+        "tags": [
+          "wave-3"
+        ],
+        "status": "hold",
+        "holdReason": "no mail server for funkhaus.example",
+        "lastEpisodeAt": null,
+        "lastContactedAt": null,
+        "createdAt": "2026-11-20T09:00:00.0000000Z",
+        "preview": "https://tapelark.test/preview/funkhaus/"
+      },
+      {
+        "id": 43,
+        "email": "ana@devnotes.example",
+        "name": "Ana Ruiz",
+        "firstName": "Ana",
+        "outlet": "Dev Notes",
+        "segment": "press",
+        "template": "press",
+        "priority": "A",
+        "language": "es",
+        "country": null,
+        "genre": null,
+        "website": null,
+        "source": null,
+        "sourceUrl": null,
+        "note": null,
+        "tags": [
+          "wave-2"
+        ],
+        "status": "contacted",
+        "holdReason": null,
+        "lastEpisodeAt": null,
+        "lastContactedAt": "2026-11-27T09:14:02.0000000Z",
+        "createdAt": "2026-11-20T09:00:00.0000000Z",
+        "preview": null
+      },
+      {
+        "id": 44,
+        "email": "old@gone.example",
+        "name": null,
+        "firstName": null,
+        "outlet": "Gone FM",
+        "segment": null,
+        "template": null,
+        "priority": null,
+        "language": "en",
+        "country": null,
+        "genre": null,
+        "website": null,
+        "source": null,
+        "sourceUrl": null,
+        "note": null,
+        "tags": [],
+        "status": "bounced",
+        "holdReason": null,
+        "lastEpisodeAt": null,
+        "lastContactedAt": null,
+        "createdAt": "2026-11-20T09:00:00.0000000Z",
+        "preview": null
+      }
+    ]
+  },
+  "campaigns": {
+    "items": [
+      {
+        "id": 7,
+        "name": "Wave 3: stations",
+        "template": null,
+        "status": "draft",
+        "dailyLimit": 40,
+        "pausedReason": null,
+        "createdAt": "2026-11-20T09:00:00.0000000Z",
+        "startedAt": null,
+        "finishedAt": null,
+        "total": 120,
+        "queued": 120,
+        "sent": 0,
+        "delivered": 0,
+        "bounced": 0,
+        "complained": 0,
+        "failed": 0,
+        "skipped": 0,
+        "sentToday": 0
+      },
+      {
+        "id": 6,
+        "name": "Wave 2: press",
+        "template": null,
+        "status": "sending",
+        "dailyLimit": 40,
+        "pausedReason": null,
+        "createdAt": "2026-11-20T09:00:00.0000000Z",
+        "startedAt": "2026-11-27T08:00:03.0000000Z",
+        "finishedAt": null,
+        "total": 180,
+        "queued": 61,
+        "sent": 117,
+        "delivered": 112,
+        "bounced": 3,
+        "complained": 0,
+        "failed": 1,
+        "skipped": 1,
+        "sentToday": 12
+      },
+      {
+        "id": 5,
+        "name": "Follow-up: developers",
+        "template": "follow-up",
+        "status": "paused",
+        "dailyLimit": 40,
+        "pausedReason": "1 complaint (the limit is 1).",
+        "createdAt": "2026-11-20T09:00:00.0000000Z",
+        "startedAt": "2026-11-18T08:00:00.0000000Z",
+        "finishedAt": null,
+        "total": 60,
+        "queued": 22,
+        "sent": 38,
+        "delivered": 36,
+        "bounced": 1,
+        "complained": 1,
+        "failed": 0,
+        "skipped": 0,
+        "sentToday": 0
+      },
+      {
+        "id": 4,
+        "name": "Wave 1: radio apps",
+        "template": null,
+        "status": "done",
+        "dailyLimit": 40,
+        "pausedReason": null,
+        "createdAt": "2026-11-20T09:00:00.0000000Z",
+        "startedAt": "2026-11-03T08:00:00.0000000Z",
+        "finishedAt": "2026-11-07T15:12:40.0000000Z",
+        "total": 75,
+        "queued": 0,
+        "sent": 74,
+        "delivered": 71,
+        "bounced": 2,
+        "complained": 0,
+        "failed": 0,
+        "skipped": 1,
+        "sentToday": 0
+      },
+      {
+        "id": 3,
+        "name": "Test wave",
+        "template": null,
+        "status": "cancelled",
+        "dailyLimit": 40,
+        "pausedReason": null,
+        "createdAt": "2026-11-20T09:00:00.0000000Z",
+        "startedAt": null,
+        "finishedAt": "2026-11-01T10:00:00.0000000Z",
+        "total": 4,
+        "queued": 0,
+        "sent": 0,
+        "delivered": 0,
+        "bounced": 0,
+        "complained": 0,
+        "failed": 0,
+        "skipped": 4,
+        "sentToday": 0
+      }
+    ]
+  },
+  "campaign": {
+    "campaign": {
+      "id": 6,
+      "name": "Wave 2: press",
+      "template": null,
+      "status": "sending",
+      "dailyLimit": 40,
+      "pausedReason": null,
+      "createdAt": "2026-11-20T09:00:00.0000000Z",
+      "startedAt": "2026-11-27T08:00:03.0000000Z",
+      "finishedAt": null,
+      "total": 180,
+      "queued": 61,
+      "sent": 117,
+      "delivered": 112,
+      "bounced": 3,
+      "complained": 0,
+      "failed": 1,
+      "skipped": 1,
+      "sentToday": 12
+    },
+    "messages": [
+      {
+        "id": 900,
+        "contactId": 43,
+        "email": "ana@devnotes.example",
+        "name": "Ana Ruiz",
+        "outlet": "Dev Notes",
+        "priority": "A",
+        "country": null,
+        "template": "press",
+        "language": "es",
+        "status": "sent",
+        "subject": "Una API de radio para Dev Notes",
+        "error": null,
+        "queuedAt": "2026-11-27T07:59:00.0000000Z",
+        "sentAt": "2026-11-27T09:14:02.0000000Z",
+        "deliveredAt": "2026-11-27T09:14:05.0000000Z",
+        "contactStatus": "contacted"
+      },
+      {
+        "id": 901,
+        "contactId": 44,
+        "email": "old@gone.example",
+        "name": null,
+        "outlet": "Gone FM",
+        "priority": null,
+        "country": null,
+        "template": "press",
+        "language": "en",
+        "status": "bounced",
+        "subject": "A radio API for Gone FM",
+        "error": null,
+        "queuedAt": "2026-11-27T07:59:00.0000000Z",
+        "sentAt": "2026-11-27T09:14:40.0000000Z",
+        "deliveredAt": null,
+        "contactStatus": "bounced"
+      },
+      {
+        "id": 902,
+        "contactId": 41,
+        "email": "jo@radiowave.example",
+        "name": "Jo Marsh",
+        "outlet": "Radiowave Weekly",
+        "priority": "A",
+        "country": "GB",
+        "template": "press",
+        "language": "en",
+        "status": "queued",
+        "subject": null,
+        "error": null,
+        "queuedAt": "2026-11-27T07:59:00.0000000Z",
+        "sentAt": null,
+        "deliveredAt": null,
+        "contactStatus": "new"
+      },
+      {
+        "id": 903,
+        "contactId": 45,
+        "email": "kim@late.example",
+        "name": null,
+        "outlet": null,
+        "priority": null,
+        "country": null,
+        "template": "press",
+        "language": "en",
+        "status": "failed",
+        "subject": null,
+        "error": "May have gone out: the server restarted while sending.",
+        "queuedAt": "2026-11-27T07:59:00.0000000Z",
+        "sentAt": null,
+        "deliveredAt": null,
+        "contactStatus": "contacted"
+      }
+    ]
+  },
+  "templates": {
+    "items": [
+      {
+        "key": "press",
+        "language": "en",
+        "name": "press",
+        "subject": "Tapelark records radio like a tape deck",
+        "audience": "Press",
+        "why": "You write about audio software.",
+        "body": "Hello {{greeting}},\n\n…"
+      },
+      {
+        "key": "press",
+        "language": "de",
+        "name": "press",
+        "subject": "Tapelark nimmt Radio auf wie ein Kassettendeck",
+        "audience": "Press",
+        "why": "Sie schreiben über Audiosoftware.",
+        "body": "Hello {{greeting}},\n\n…"
+      },
+      {
+        "key": "press",
+        "language": "ja",
+        "name": "press",
+        "subject": "Tapelark はラジオを録音します",
+        "audience": "Press",
+        "why": null,
+        "body": "Hello {{greeting}},\n\n…"
+      },
+      {
+        "key": "club",
+        "language": "en",
+        "name": "club",
+        "subject": "A page for {{outlet}}",
+        "audience": "Clubs",
+        "why": "Your club has a show.",
+        "body": "Hello {{greeting}},\n\n…"
+      },
+      {
+        "key": "club",
+        "language": "fr",
+        "name": "club",
+        "subject": "Une page pour {{outlet}}",
+        "audience": "Clubs",
+        "why": null,
+        "body": "Hello {{greeting}},\n\n…"
+      }
+    ],
+    "variables": [
+      "greeting",
+      "firstName",
+      "name",
+      "outlet",
+      "price",
+      "regularPrice",
+      "offerEnd",
+      "offer",
+      "site",
+      "download",
+      "pricing",
+      "press",
+      "windows",
+      "store",
+      "share",
+      "privacy",
+      "unsubscribe",
+      "preview"
+    ]
+  },
+  "preview": {
+    "to": "alex@example.com",
+    "template": "press",
+    "language": "en",
+    "subject": "Tapelark records radio like a tape deck",
+    "html": "<!doctype html><p>Hello Alex,</p>",
+    "text": "Hello Alex,",
+    "unsubscribe": "https://api.tapelark.test/u/test"
+  },
+  "test": {
+    "ok": true,
+    "messageId": "0102018f-bbbb",
+    "error": null
+  },
+  "suppressions": {
+    "total": 31,
+    "items": [
+      {
+        "email": "old@gone.example",
+        "reason": "bounce",
+        "detail": "smtp; 550 5.1.1 user unknown",
+        "createdAt": "2026-11-27T09:15:10.0000000Z"
+      },
+      {
+        "email": "pr-agency.example",
+        "reason": "manual",
+        "detail": "Added by you",
+        "createdAt": "2026-11-10T12:00:00.0000000Z"
+      },
+      {
+        "email": "sam@left.example",
+        "reason": "unsubscribe",
+        "detail": null,
+        "createdAt": "2026-11-08T07:31:00.0000000Z"
+      }
+    ]
+  },
+  "dryRun": {
+    "total": 2,
+    "byTemplate": {
+      "press": 1,
+      "club": 1
+    },
+    "byLanguage": {
+      "en": 1,
+      "de": 1
+    },
+    "skipped": {
+      "on the do-not-contact list": 1,
+      "another contact at the same outlet": 2
+    },
+    "sample": [
+      {
+        "id": 41,
+        "email": "jo@radiowave.example",
+        "name": "Jo Marsh",
+        "outlet": "Radiowave Weekly",
+        "template": "press",
+        "language": "en",
+        "priority": "A"
+      },
+      {
+        "id": 46,
+        "email": "studio@welle.example",
+        "name": null,
+        "outlet": "Welle",
+        "template": "club",
+        "language": "de",
+        "priority": null
+      }
+    ]
+  },
+  "created": {
+    "id": 8,
+    "queued": 2,
+    "byTemplate": {
+      "press": 1,
+      "club": 1
+    },
+    "byLanguage": {
+      "en": 1,
+      "de": 1
+    },
+    "skipped": {
+      "on the do-not-contact list": 1,
+      "another contact at the same outlet": 2
+    }
+  }
+}
