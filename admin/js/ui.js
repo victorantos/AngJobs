@@ -65,6 +65,10 @@ export const ask = ({ title, message, actions }) => modal('ask', (done) => [
   h('div', { class: 'ask-actions' }, actions.map((action) => h('button', { class: action.kind || '', onclick: () => done(action.value) }, action.label))),
 ]);
 
+/** Yes/no question before something that deserves a second look. Resolves true only for the confirming button; Cancel and Escape are false. */
+export const confirm = (message, { danger = false, label = 'OK', detail = '' } = {}) => ask({ title: message, message: detail,
+  actions: [{ label: 'Cancel', value: false }, { label, value: true, kind: danger ? 'danger' : 'primary' }] }).then(Boolean);
+
 /**
  * One-line text prompt. Resolves with the string or null.
  * Optional suggest: {label, run} adds a button that fills the input (AI assist).

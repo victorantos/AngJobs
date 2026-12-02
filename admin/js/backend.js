@@ -12,6 +12,7 @@ const CONSUMERS = {
   'contact-form': 'contact submissions (POST /contact)',
   feedback: 'the feedback widget (POST /feedback)',
   'api-form': 'config-declared forms (POST to your endpoint)',
+  outreach: 'the Outreach screen (GET /outreach/summary and the rest of its contract)',
 };
 
 export async function backendScreen(siteInfo) {

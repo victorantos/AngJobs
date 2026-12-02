@@ -49,6 +49,31 @@ test('config errors name the problem and the fix', () => {
   assert.throws(() => validateConfig(listNoTemplate), /listTemplate/);
 });
 
+// site.backendSession (§8.8): the site's own accounts as a way into the admin.
+// The admin links to signInUrl and signOutUrl, so both must stay on the site;
+// storageKey is a key the admin only reads, so it must not be one of its own.
+test('site.backendSession: a storage key and paths on the site pass; anything else is refused by name', () => {
+  const withSession = (session) => { const config = goodConfig(); config.site.backendSession = session; return config; };
+  const good = { storageKey: 'authToken', signInUrl: '/auth?return=/admin/' };
+  assert.deepEqual(validateConfig(withSession({ ...good })).site.backendSession, good, 'kept as written: nothing is added or normalized');
+  assert.ok(!('backendSession' in validateConfig(goodConfig()).site), 'and never invented for a site without it');
+  validateConfig(withSession({ ...good, signOutUrl: '/auth/signout', label: 'Sign in with your account' }));
+  validateConfig(withSession({ ...good, signInUrl: '/' }));
+
+  const elsewhere = ['https://evil.test/auth', 'http://t.test/auth', '//evil.test/auth', '/\\evil.test', '\\\\evil.test', '/auth\\x', '/\t/evil.test', '/auth page',
+    'auth', './auth', '', 'javascript:alert(1)', undefined, null, 7];
+  for (const url of elsewhere) {
+    assert.throws(() => validateConfig(withSession({ ...good, signInUrl: url })), /site\.config\.json.*"site\.backendSession\.signInUrl" must be a path on this site, like "\/auth\?return=\/admin\/"/s, `signInUrl ${JSON.stringify(url)}`);
+  }
+  for (const url of elsewhere.filter((u) => u !== undefined)) {
+    assert.throws(() => validateConfig(withSession({ ...good, signOutUrl: url })), /"site\.backendSession\.signOutUrl" must be a path on this site/, `signOutUrl ${JSON.stringify(url)}`);
+  }
+  for (const key of [undefined, '', '  ', 5, 'plain.token', 'plain.backend.token']) {
+    assert.throws(() => validateConfig(withSession({ ...good, storageKey: key })), /"site\.backendSession\.storageKey" must be the localStorage key/, `storageKey ${JSON.stringify(key)}`);
+  }
+  for (const session of [null, 'authToken', []]) assert.throws(() => validateConfig(withSession(session)), /site\.backendSession\.storageKey/);
+});
+
 test('field validation: required, types, defaults, select options', () => {
   const fields = [
     { name: 'title', type: 'text', required: true },

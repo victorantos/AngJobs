@@ -3,8 +3,8 @@
 // content metadata; writes through the GitHub API (see github.js).
 // UI language rule: never "commit/push/branch" — always "save/publish/history".
 
-import { auth, inDemo, repoInfo, getFile, updateFile, listDir, commitsFor, runFor, dispatchWorkflow, updatePull, mergePull, cmpVersion } from './github.js';
-import { h, show, toast, timeAgo, watchBuild, ask } from './ui.js';
+import { auth, inDemo, configureSite, repoDir, repoInfo, getFile, updateFile, listDir, commitsFor, runFor, dispatchWorkflow, updatePull, mergePull, cmpVersion } from './github.js';
+import { h, show, toast, timeAgo, watchBuild, ask, askText, confirm } from './ui.js';
 import { editorScreen } from './editor.js';
 import { mediaScreen } from './media.js';
 import { aiSettings } from './ai.js';
@@ -12,6 +12,7 @@ import { appearanceScreen } from './appearance.js';
 import { pluginsScreen, pluginUpdatesCard } from './plugins.js';
 import { backendScreen } from './backend.js';
 import { dataScreen, apiFetch } from './backend-data.js';
+import { configureSession, sessionToken, sessionOffer, sessionNote, operatorHome } from './session.js';
 import { wizardScreen } from './wizard.js';
 
 let siteInfo = null;             // parsed /api/site.json (schema + site block)
@@ -53,18 +54,20 @@ function shell(active, ...content) {
   return h('div', { class: 'layout' },
     h('nav', { class: 'sidebar' },
       h('a', { class: 'brand', href: '#/' }, siteInfo?.site.title || 'Admin'),
-      link('#/', 'Dashboard', 'dashboard'),
+      // Everything but the plugin screens writes through GitHub: a site account alone (site.backendSession, session.js) is not offered it.
+      auth.signedIn ? [link('#/', 'Dashboard', 'dashboard'),
       collections.map(([name, def]) => link(`#/collection/${name}`, def.label, `collection:${name}`)),
       link('#/media', 'Media', 'media'),
       link('#/navigation', 'Navigation', 'navigation'),
       link('#/appearance', 'Appearance', 'appearance'),
       link('#/plugins', 'Plugins', 'plugins'),
-      link('#/backend', 'Backend', 'backend'),
+      link('#/backend', 'Backend', 'backend')] : null,
       (siteInfo?.adminScreens || []).map((s) => link(`#/${s.id}`, s.label, s.id)),
-      link('#/settings', 'Settings', 'settings'),
+      auth.signedIn ? link('#/settings', 'Settings', 'settings') : null,
       h('div', { class: 'sidebar-foot' },
+        sessionNote(() => show(signinScreen())),
         h('a', { href: siteInfo?.site.url || '/', target: '_blank', rel: 'noopener' }, 'View site ↗'),
-        h('button', { class: 'linklike signout', onclick: signOut }, inDemo() ? 'Exit demo' : `Sign out${auth.repo ? ` (${auth.repo})` : ''}`)),
+        auth.signedIn ? h('button', { class: 'linklike signout', onclick: signOut }, inDemo() ? 'Exit demo' : `Sign out${auth.repo ? ` (${auth.repo})` : ''}`) : null),
     ),
     h('main', { class: 'screen' }, ...content),
   );
@@ -146,6 +149,7 @@ function signinScreen() {
     // (nobody has signed in on this device) is more likely here to look around.
     h('h1', {}, auth.repo ? 'Welcome back' : siteInfo?.site.title || 'Welcome'),
     demoButton,
+    sessionOffer(route),
     oauthUrl
       ? h('div', {}, h('p', {}, 'Sign in with your GitHub account to publish and manage content.'), ghButton,
           h('details', { class: 'token-alt' }, h('summary', {}, 'or use an access token'), tokenForm))
@@ -215,6 +219,10 @@ async function collectionCard(name, def) {
 
 // Update banner (§14.5): compare our engine.json to upstream's raw file; if
 // upstream is newer, offer to trigger the update.yml workflow (which opens a PR).
+// A site in a subfolder (site.repoDir) still learns about the release, but gets
+// no buttons: update.yml and its updater work on the repository root, where the
+// engine files of a subfolder site are not — so the update is the maintainer's
+// job there (README: "Site in a subfolder of a repository").
 const UPSTREAM_ENGINE = 'https://raw.githubusercontent.com/plain-cms/plain/main/engine.json';
 async function updateCard() {
   const [here, there] = await Promise.all([
@@ -226,8 +234,11 @@ async function updateCard() {
   const actions = h('p', { class: 'update-actions' });
   const card = h('section', { class: 'card update' },
     h('h2', {}, `Update available — v${there.version}`),
-    h('p', { class: 'muted' }, `You’re on v${here.version}. The update arrives as a pull request you can review, merge to apply, or revert to undo.`),
+    h('p', { class: 'muted' }, `You’re on v${here.version}. `, repoDir()
+      ? `This site lives in the “${repoDir()}/” folder of a larger repository, so updates aren’t one click here — ask whoever looks after the repository to apply v${there.version}.`
+      : 'The update arrives as a pull request you can review, merge to apply, or revert to undo.'),
     actions);
+  if (repoDir()) return card;
 
   // Once the update.yml workflow has opened the PR, offer to finish it in one
   // click when it's conflict-free — no trip to GitHub. Otherwise send them to review it.
@@ -417,7 +428,8 @@ const routes = {
  * depends on where the admin's files live, and never receives the GitHub token
  * directly. `dataScreen` uses it on the plugin's behalf.
  */
-async function pluginScreen(entry) {
+async function pluginScreen(entry, path) {
+  if (entry.css && !document.head.querySelector(`link[href="${entry.css}"]`)) document.head.append(h('link', { rel: 'stylesheet', href: entry.css }));
   const module = await import(entry.module);
   const screen = module.default?.screens?.[entry.id];
   if (typeof screen !== 'function') {
@@ -426,23 +438,28 @@ async function pluginScreen(entry) {
   return shell(entry.id, await screen({
     h,
     siteInfo,
+    toast, confirm, askText, // the admin's own message and dialogs — instead of alert(), confirm() and prompt()
+    path, // #/<id>/a/b → ['a', 'b']: the screen's own sub-route; it is opened afresh on every change
     dataScreen: (spec) => dataScreen(siteInfo, spec),
     apiFetch: (path, init) => apiFetch(siteInfo, path, init),
     options: (siteInfo?.pluginOptions || {})[entry.plugin] || {},
   }));
 }
 
-async function route() {
-  if (!auth.signedIn) return show(signinScreen());
+let routed = 0; // counts route() calls: what an earlier call was still loading is dropped, so a slow screen never lands on top of the one opened after it
+async function route(ended) {
+  const turn = ++routed, latest = (el) => { if (turn === routed) show(el); };
+  if (!auth.signedIn && !sessionToken()) return show(signinScreen());
   const [head, ...rest] = location.hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent);
-  const screen = routes[head || ''];
+  if (ended === true && !auth.signedIn && routes[head || '']) return show(signinScreen()); // the GitHub sign-in ended on a screen that needs it, a site session is left: sign in again, address kept
+  const screen = auth.signedIn ? routes[head || ''] : !head && (() => shell('', operatorHome(siteInfo))); // a site account alone: the plugin screens only
   const plugin = screen ? null : (siteInfo?.adminScreens || []).find((s) => s.id === head);
   if (!screen && !plugin) { location.hash = '#/'; return; }
   show(h('p', { class: 'loading' }, 'Loading…'));
   try {
-    show(plugin ? await pluginScreen(plugin) : await screen(...rest));
+    latest(plugin ? await pluginScreen(plugin, rest.filter(Boolean)) : await screen(...rest));
   } catch (error) {
-    show(shell('', h('div', { class: 'error-screen' },
+    latest(shell('', h('div', { class: 'error-screen' },
       h('h1', {}, 'Something went wrong'),
       h('p', {}, error.message),
       h('button', { onclick: route }, 'Try again'))));
@@ -455,6 +472,8 @@ async function boot() {
     return show(h('div', { class: 'error-screen' }, h('h1', {}, 'The site hasn’t been built yet'),
       h('p', {}, 'The admin reads your site’s published data (api/site.json), which isn’t there yet. Once the first build finishes, reload this page.')));
   }
+  configureSite(siteInfo.site); // site.repoDir + site.buildWorkflow → every GitHub path (github.js)
+  configureSession(siteInfo.site); // site.backendSession → the site's own accounts as a way in (session.js)
   // "Try the editor" (§8.6): ?demo=1 drops a visitor straight in — that is the
   // link to hand out — and a demo already running survives a reload of the tab.
   if (siteInfo.site.demo && (new URLSearchParams(location.search).has('demo') || inDemo())) await enterDemo().catch(() => {});
@@ -463,7 +482,7 @@ async function boot() {
     location.hash = '#/welcome';
   }
   window.addEventListener('hashchange', route);
-  window.addEventListener('plain:signed-out', route); // gh() fires this on a 401 (dead token) → back to sign-in
+  window.addEventListener('plain:signed-out', () => route(true)); // gh() fires this on a 401 (dead token) → back to sign-in
   route();
 }
 
