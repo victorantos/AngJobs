@@ -1,7 +1,7 @@
 ---
-title: "Desana : Intermediate Software Developer, Business Ops Automation"
+title: "we are no longer accepting applications for this role. Thank you to everyone"
 date: 2026-12-01
-description: Desana - Intermediate Software Developer, Business Ops Automation - REMOTE (Canada: ON, QC, Atlantic provinces) - Full-time - CAD $100k-$125k - Desana is…
+description: CLOSED: we are no longer accepting applications for this role. Thank you to everyone who applied. Desana - Intermediate Software Developer, Business Ops…
 author: desanadotio
 authorUrl: https://news.ycombinator.com/item?id=50726196
 byline: desanadotio
@@ -9,6 +9,8 @@ section: december-2026
 tags:
   - december-2026
 ---
+CLOSED: we are no longer accepting applications for this role. Thank you to everyone who applied.
+
 Desana - Intermediate Software Developer, Business Ops Automation - REMOTE (Canada: ON, QC, Atlantic provinces) - Full-time - CAD $100k-$125k - <a href="https:&#x2F;&#x2F;desana.notion.site&#x2F;Intermediate-Software-Developer-Business-Ops-Automation-429db9ccf63f8011b7f0f2ed29aacaee" rel="nofollow">https:&#x2F;&#x2F;desana.notion.site&#x2F;Intermediate-Software-Developer-B...</a>
 
 Desana is the infrastructure flexible office portfolios run on. Enterprise real estate teams, brokers and workspace providers use one platform for sourcing, quote collection, payments and portfolio management. Customers include Microsoft, Google, Uber, OpenAI, Nike, Block and Notion, across more than 120 countries.

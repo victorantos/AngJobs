@@ -23,5 +23,5 @@ The work:
 
 What matters most: clear, fluent spoken English for daily calls with a US team, and the habit of explaining your thinking out loud. US dental billing (claims, EOBs, ERAs, payment posting) or RPA&#x2F;browser automation experience is a plus, not required.
 
-Apply: email aadit.noronha@docs-docs.com with your resume and where you&#x27;re based.
+Apply: email careers@docs-docs.com with your resume and where you&#x27;re based.
 [[form:apply]]

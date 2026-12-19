@@ -1,7 +1,7 @@
 ---
 title: "joshholloway"
 date: 2026-12-01
-description: Senior Full Stack engineer, with geospatial experience. £80k No visa sponsorship, 2 days a week in London office. - Build and ship features in our Next.js…
+description: Senior Full Stack engineer, with geospatial experience. £80k No visa sponsorship, 2 days a week required in London office. Do not send an email if you do…
 author: joshholloway
 authorUrl: https://news.ycombinator.com/item?id=50732742
 byline: joshholloway
@@ -12,7 +12,8 @@ tags:
 <a href="https:&#x2F;&#x2F;huq.io&#x2F;" rel="nofollow">https:&#x2F;&#x2F;huq.io&#x2F;</a>
 Senior Full Stack engineer, with geospatial experience.
 £80k
-No visa sponsorship, 2 days a week in London office.
+No visa sponsorship, 2 days a week required in London office.
+Do not send an email if you do not have current legal right to work in London. We do not accept any fully remote workers or those aspiring for any working relationship other than what is stated here.
 
 - Build and ship features in our Next.js &#x2F; React &#x2F; TypeScript platform — interactive maps, dashboards and data visualisations (deck.gl, Mapbox, H3).
 
@@ -38,5 +39,5 @@ No visa sponsorship, 2 days a week in London office.
 
 - Hands-on with a major cloud (GCP preferred), Git, and CI&#x2F;CD.
 
-Send CV to josh.holloway@huq.io if interested!
+Send CV to josh.holloway@huq.io if you meet this criteria!
 [[form:apply]]

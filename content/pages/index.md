@@ -22,7 +22,7 @@ description: Tech jobs from Hacker News 'Who is hiring?' threads — verified op
   <div class="home-jobs-grid">
     <a href="/jobs/tag/december-2026/" class="home-jobs-card">
       <span class="home-jobs-month">December 2026</span>
-      <span class="home-jobs-count">168+</span>
+      <span class="home-jobs-count">224+</span>
       <span class="home-jobs-label">jobs available</span>
     </a>
     <a href="/jobs/tag/november-2026/" class="home-jobs-card">
