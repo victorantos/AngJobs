@@ -9,19 +9,25 @@
 //   GET   /?status=&days=        → { items, counts: {new, review, spam, forwarded, rejected, total}, from }
 // Statuses: "new" (looks real, heads-up emailed) · "review" (sent without the
 // form's JavaScript, or too fast — a script, or a person with JS off) · "spam"
-// (HTML, a pile of links, adult words) · "forwarded" · "rejected". The backend
+// (HTML, a pile of links, adult words, a job link that is not one of our job pages,
+// a source link not on Hacker News) · "forwarded" · "rejected". The backend
 // writes its reason into the notes; "Looks real" moves a held one back to New.
 //   PATCH /<id>                  { status?, notes? } → item
 //   POST  /<id>/forward          { to, cc, replyTo, subject, message, notifyApplicant } → { item, warning }
 // Calls go through the context's apiFetch, which attaches the sign-in — this
-// module never sees a token. Everything renders via textContent, so applicant
-// text is inert in the DOM.
+// module never sees a token.
+//
+// Everything in an application is untrusted: anyone can post to the endpoint.
+// It is shown as text nodes or form values, never parsed as HTML. The email only
+// ever follows "mailto:", and a submitted URL becomes a link only if safeHref()
+// accepts it — a javascript: link could run in the admin's origin, where the
+// sign-in token is stored. Anything else is shown as plain text.
 
 const STATUSES = [['new', 'New'], ['review', 'Review'], ['spam', 'Spam'], ['forwarded', 'Forwarded'], ['rejected', 'Rejected'], ['all', 'All']];
 const EMPTY = {
   new: 'Nothing waiting. New applications from job pages land here.',
   review: 'Nothing held. Applications sent without the form’s JavaScript wait here until you look at them.',
-  spam: 'No spam caught. Posts with HTML, link piles or adult words are filed here instead of New.',
+  spam: 'No spam caught. Posts with HTML, link piles, adult words or a wrong job or source link are filed here instead of New.',
 };
 const RANGES = [[30, 'Last 30 days'], [90, 'Last 90 days'], [365, 'Last year'], [0, 'All time']];
 const PREFS_KEY = 'plain.applications.view'; // the remembered filter, per browser
@@ -103,14 +109,16 @@ function inbox({ apiFetch, options }) {
       el('div', { class: 'ja-top' },
         el('span', { class: `ja-badge ja-badge-${item.status}` }, item.status),
         el('span', { class: 'muted ja-when' }, when(item.createdAt))),
-      el('h2', { class: 'ja-job' }, item.jobUrl ? el('a', { href: item.jobUrl, target: '_blank', rel: 'noopener' }, item.jobTitle || item.jobUrl) : item.jobTitle || 'Unknown job'),
+      el('h2', { class: 'ja-job' }, item.jobUrl
+        ? submittedLink(item.jobUrl, item.jobTitle || item.jobUrl, item.jobTitle ? `${item.jobTitle} — ${item.jobUrl}` : item.jobUrl)
+        : item.jobTitle || 'Unknown job'),
       el('p', { class: 'ja-applicant' }, el('strong', {}, item.name), ' · ', el('a', { href: `mailto:${item.email}` }, item.email)),
       item.message
         ? el('details', { class: 'ja-message', open: !held && !item.forwardedAt && item.message.length < 600 }, el('summary', {}, 'Message'), el('p', {}, item.message))
         : el('p', { class: 'muted ja-meta' }, 'No message.'),
       el('p', { class: 'ja-meta muted' },
         item.author ? `Posted by ${item.author}` : 'Original post',
-        item.sourceUrl ? [' · ', el('a', { href: item.sourceUrl, target: '_blank', rel: 'noopener' }, 'Hacker News ↗')] : null),
+        item.sourceUrl ? [' · ', submittedLink(item.sourceUrl, 'Hacker News ↗', `Source: ${item.sourceUrl}`)] : null),
       item.forwardedAt
         ? el('p', { class: 'ja-meta ja-ok' }, `✓ Forwarded to ${item.forwardedTo} · ${when(item.forwardedAt)}${item.forwardCount > 1 ? ` · ${item.forwardCount}×` : ''}${item.applicantNotifiedAt ? ' · applicant told' : ''}`)
         : null,
@@ -170,7 +178,9 @@ function inbox({ apiFetch, options }) {
 
     posterEmails(item, collection).then((emails) => {
       if (!emails.length) {
-        suggestions.replaceChildren('No email in the job post — ', item.sourceUrl ? el('a', { href: item.sourceUrl, target: '_blank', rel: 'noopener' }, 'check the HN post ↗') : 'check the original post', '.');
+        suggestions.replaceChildren('No email in the job post — ', item.sourceUrl
+          ? submittedLink(item.sourceUrl, 'check the HN post ↗', `check the original post (${item.sourceUrl})`)
+          : 'check the original post', '.');
         return;
       }
       if (!to.value) to.value = emails[0];
@@ -216,6 +226,29 @@ function defaultMessage(item) {
     '',
     '— AngJobs',
   ].join('\n');
+}
+
+// ── Submitted URLs ────────────────────────────────────────────────────────────
+
+/**
+ * The href to use for a submitted URL, or null if it must not be a link. Only
+ * absolute https: URLs pass. The URL parser reads the scheme the way the browser
+ * will on click, so mixed case, leading spaces and control characters don't hide
+ * a javascript: URL; returning the parsed form links exactly what was checked.
+ */
+export function safeHref(url) {
+  try {
+    const parsed = new URL(url);
+    return parsed.protocol === 'https:' ? parsed.href : null;
+  } catch {
+    return null; // empty, relative or malformed
+  }
+}
+
+/** A submitted URL as a link, or `plain` as text when it isn't safe to link. */
+function submittedLink(url, label, plain) {
+  const href = safeHref(url);
+  return href ? el('a', { href, target: '_blank', rel: 'noopener' }, label) : plain;
 }
 
 // ── The job poster's address ──────────────────────────────────────────────────
@@ -313,10 +346,10 @@ function injectStyles() {
 .ja-badge-forwarded { color: var(--ok); border-color: var(--ok); }
 .ja-badge-rejected, .ja-badge-spam { color: var(--muted); }
 .ja-badge-review { color: var(--warn, #b26a00); border-color: var(--warn, #b26a00); }
-.ja-job { margin: 0; font-size: 1.02rem; line-height: 1.35; }
+.ja-job { margin: 0; font-size: 1.02rem; line-height: 1.35; overflow-wrap: anywhere; }
 .ja-job a { color: var(--text); }
 .ja-applicant { margin: 0; }
-.ja-meta { margin: 0; font-size: 0.875rem; }
+.ja-meta { margin: 0; font-size: 0.875rem; overflow-wrap: anywhere; }
 .ja-ok { color: var(--ok); }
 .ja-error { color: var(--danger); font-size: 0.875rem; margin: 0; }
 .ja-error:empty { display: none; }
@@ -332,7 +365,7 @@ dialog.ja-dialog { max-width: 40rem; width: calc(100vw - 2rem); }
 .ja-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
 .ja-check { flex-direction: row !important; align-items: center; gap: 0.4rem; font-weight: 400 !important; }
 .ja-check input { width: auto; margin: 0; }
-.ja-suggest { font-size: 0.85rem; margin-top: -0.3rem; display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+.ja-suggest { overflow-wrap: anywhere; font-size: 0.85rem; margin-top: -0.3rem; display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
 .ja-chip { font-size: 0.8rem; padding: 0.1rem 0.55rem; border-radius: 999px; }
 @media (max-width: 600px) { .ja-row { grid-template-columns: 1fr; } }
 `));
