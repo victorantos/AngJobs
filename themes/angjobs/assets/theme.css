@@ -399,6 +399,8 @@ main {
   font-family: var(--font-serif);
 }
 
+/* Job posts carry long bare web addresses; let them wrap instead of widening the page. */
+.story { overflow-wrap: anywhere; }
 .prose p, .prose ul, .prose ol { margin: 0 0 var(--space-3); }
 
 /* Crossheads return to the house sans, so structure reads at a glance */

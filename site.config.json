@@ -87,9 +87,25 @@
     "goatcounter",
     "static-root",
     "job-posting",
-    "job-applications"
+    "job-applications",
+    "spotlight"
   ],
   "pluginOptions": {
+    "spotlight": {
+      "collections": [
+        "jobs"
+      ],
+      "show": "tapelark",
+      "banners": {
+        "tapelark": {
+          "url": "https://tapelark.com/?utm_source=angjobs.com&utm_medium=jobs&utm_campaign=card",
+          "title": "Tapelark",
+          "text": "Record what your computer plays: radio, a browser tab, any app. Free for 14 days, no subscription.",
+          "button": "Try it free",
+          "image": "/media/public/tapelark-icon.svg"
+        }
+      }
+    },
     "api-form": {
       "forms": {
         "apply": {

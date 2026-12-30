@@ -1,0 +1,9 @@
+{
+  "name": "spotlight",
+  "version": "1.0.0",
+  "description": "Banners for your own product, a friend's project or a sponsor: under every post, or where you write [[spotlight:name]]. In the page's language, with a label for paid ones and a pause button for animated ones. Works without JavaScript.",
+  "hooks": ["init", "renderPage", "afterBuild"],
+  "client": { "css": "client.css" },
+  "options": { "collections": ["posts"], "show": [], "banners": {}, "pauseLabel": "Pause the animation" },
+  "note": "Add at least one banner under pluginOptions.spotlight.banners and name it in \"show\"."
+}
